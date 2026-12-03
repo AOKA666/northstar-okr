@@ -1,0 +1,7 @@
+backup/
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+*.zip
+okr-state.json

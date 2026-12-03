@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Northstar · Focus Wallpaper</title>
+<style>
+:root {
+  --reserve:18vw;
+  --ink:#edf7f4;
+  --secondary:#8ca6a2;
+  --mint:#9cebd3;
+  --mint-low:#4dbaa6;
+  --warm:#dfd4b0;
+  --stroke:rgba(192,235,222,.105);
+  --card:rgba(12,29,30,.49);
+  --ring-track:rgba(157,201,194,.18);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{font-family:Inter,"SF Pro Display","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:linear-gradient(149deg,#071210 0%,#081715 52%,#0b1716 100%);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.scene::before{content:"";position:absolute;left:-8%;top:62%;height:55vw;width:92vw;background:radial-gradient(ellipse at 50% 60%,rgba(76,150,138,.18),transparent 70%);filter:blur(65px);animation:breathe 22s ease-in-out infinite alternate}
+.scene::after{content:"";position:absolute;right:-16%;bottom:-45%;height:80vh;width:85vw;border-radius:50%;border:1px solid rgba(150,231,212,.08);transform:rotate(-18deg);box-shadow:0 0 0 12vw rgba(141,238,208,.012),0 0 0 22vw rgba(130,206,194,.008);animation:drift 30s ease-in-out infinite alternate}
+.wave{position:absolute;border:1px solid rgba(143,226,204,.045);height:42vh;width:110vw;border-radius:50%;transform:rotate(-12deg);left:-14%;bottom:-25vh}
+.wave.two{height:33vh;width:100vw;border-color:rgba(155,220,209,.055);bottom:-16vh;left:4%}
+@keyframes breathe{to{transform:translate(2vw,-3vh) scale(1.08)}}@keyframes drift{to{transform:rotate(-10deg) translate(-1vw,-3vh)}}
+.shell{position:relative;z-index:1;width:100%;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(56px,.13fr) minmax(225px,1.06fr) minmax(205px,.92fr) auto;gap:clamp(9px,1.35vh,19px);padding:clamp(14px,2.4vh,32px) clamp(18px,2.4vw,46px) clamp(12px,1.8vh,23px) calc(var(--reserve) + clamp(18px,2vw,34px));min-height:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:38px}
+.brand{display:flex;gap:12px;align-items:center;min-width:0}
+.mark{height:34px;width:34px;border-radius:50%;background:rgba(174,247,223,.05);border:1px solid rgba(156,235,211,.25);display:grid;place-items:center;flex-shrink:0}
+.mark svg{width:19px;height:19px}
+.brandname{font-size:15px;letter-spacing:.12em;font-weight:700}
+.brand-sub{font-size:9px;letter-spacing:.17em;color:var(--secondary);margin-top:2px}
+.status{display:flex;align-items:center;gap:18px;color:#b6c9c4;white-space:nowrap}
+.online{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mint)}
+.online i{display:block;height:6px;width:6px;border-radius:100%;background:var(--mint);box-shadow:0 0 13px rgba(156,235,211,.65)}
+.online.offline{color:#d9c19a}.online.offline i{background:#d9c19a;box-shadow:0 0 11px #d9c19a66}
+.clock{font-size:23px;letter-spacing:.02em;font-weight:580}
+.headline{display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:0;overflow:hidden}
+.headline h1{font-weight:520;font-size:clamp(27px,2.64vw,51px);line-height:1.19;margin:0;letter-spacing:-.045em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.headline::after{content:"";align-self:center;flex:1 1 6%;height:1px;background:linear-gradient(90deg,rgba(149,226,201,.16),transparent)}
+.card{background:linear-gradient(147deg,rgba(19,39,39,.54),rgba(11,26,28,.46));border:1px solid var(--stroke);box-shadow:0 12px 55px rgba(0,0,0,.09);backdrop-filter:blur(12px);border-radius:24px;min-height:0;overflow:hidden}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-width:0}
+.section-title{font-size:12px;letter-spacing:.21em;color:#c6d8d1;white-space:nowrap;font-weight:600}
+.section-meta{font-size:12px;white-space:nowrap;color:var(--secondary)}
+.section-meta b{font-size:20px;color:var(--mint);font-weight:620;margin-left:8px}
+.objectives{padding:clamp(15px,2vh,25px) clamp(12px,1.4vw,27px) clamp(8px,1.8vh,20px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(12px,1.5vh,22px)}
+.objective-grid{display:grid;grid-template-columns:repeat(var(--columns,5),minmax(0,1fr));grid-template-rows:repeat(var(--rows,1),minmax(0,1fr));height:100%;align-items:center;justify-items:center;gap:clamp(5px,.8vw,16px);min-height:0}
+.objective{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0;gap:4px}
+.gauge{position:relative;width:min(100%,var(--ring-size,220px));aspect-ratio:1;display:grid;place-items:center;flex-shrink:1}
+.gauge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}
+.track{fill:none;stroke:var(--ring-track);stroke-width:11;stroke-linecap:round}
+.progress{fill:none;stroke:var(--mint);stroke-width:11;stroke-linecap:round;stroke-dasharray:540.35;stroke-dashoffset:540.35;filter:drop-shadow(0 0 5px rgba(139,230,202,.2));transition:stroke-dashoffset 1.35s cubic-bezier(.2,.9,.2,1)}
+.gauge-center{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,.4vh,7px);text-align:center;width:75%;height:76%;min-width:0}
+.gauge-id{font-size:clamp(11px,.84vw,15px);letter-spacing:.09em;color:#bed3cf}
+.gauge-title{font-size:clamp(11px,.91vw,17px);line-height:1.36;font-weight:580;max-height:3.9em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere}
+.gauge-pct{font-size:clamp(23px,2vw,40px);letter-spacing:-.055em;line-height:1;font-weight:630;margin-top:1px}
+.gauge-kr{font-size:clamp(9px,.7vw,12px);color:var(--secondary);white-space:nowrap}
+.lower{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:clamp(10px,1.3vw,22px);min-height:0}
+.today,.trend{min-height:0;padding:clamp(15px,2.1vh,25px) clamp(14px,1.55vw,29px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(9px,1.2vh,19px)}
+.today-body{display:grid;grid-template-columns:minmax(128px,.39fr) minmax(0,.61fr);align-items:center;gap:clamp(10px,1.5vw,25px);min-height:0}
+.today-gauge{display:grid;place-items:center;align-self:center}
+.today-gauge .gauge{width:min(100%,clamp(145px,13.5vw,252px))}
+.today-gauge .progress{stroke:#dbc79e;filter:drop-shadow(0 0 8px rgba(230,213,165,.16))}
+.today-gauge .gauge-title{font-size:clamp(11px,.8vw,16px);color:#afc9c1}
+.today-gauge .gauge-pct{font-size:clamp(29px,2.85vw,53px)}
+.todo-list{display:grid;align-content:center;gap:clamp(5px,1.0vh,13px);min-height:0;overflow:hidden}
+.todo{display:flex;align-items:center;gap:12px;min-width:0;padding:clamp(6px,.8vh,12px) 0;border-bottom:1px solid rgba(184,229,220,.085)}
+.todo:last-child{border-bottom:0}
+.tick{height:19px;width:19px;border:1px solid #849d94;border-radius:6px;display:grid;place-items:center;color:#11302c;flex:0 0 19px;font-size:12px}
+.todo.done .tick{background:var(--mint);border-color:var(--mint)}
+.todo-text{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(12px,.96vw,17px);color:#e5eeeb}
+.todo.done .todo-text{color:#829e97;text-decoration:line-through;text-decoration-color:#58796e}
+.trend-body{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;gap:8px}
+.chart{display:flex;align-items:flex-end;gap:clamp(7px,1vw,17px);border-bottom:1px solid rgba(188,232,222,.17);padding:6px clamp(10px,1.5vw,28px) 0;height:100%;min-height:0}
+.barcol{flex:1 1 0;align-self:stretch;display:flex;flex-direction:column;justify-content:end;align-items:stretch;gap:7px;min-width:0}
+.bar{height:4%;min-height:5px;max-height:94%;background:linear-gradient(180deg,#a7ebd3,rgba(79,153,132,.48));border-radius:6px 6px 2px 2px;box-shadow:0 0 24px rgba(111,206,175,.045);transition:height 1.25s cubic-bezier(.2,.9,.2,1)}
+.bar{position:relative;max-height:66%}
+.bar-number{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);font-size:clamp(10px,.78vw,14px);font-weight:650;line-height:1.15;color:#e7faf3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar-quantity{flex:0 0 15px;line-height:15px;text-align:center;font-size:clamp(9px,.67vw,12px);font-weight:600;color:#bdeedc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar.today-bar{background:linear-gradient(180deg,#d8f6e9,#6ab8a5);box-shadow:0 0 16px rgba(134,222,192,.10)}
+.daylabels{display:flex;gap:clamp(7px,1vw,17px);padding:0 clamp(10px,1.5vw,28px);font-size:clamp(9px,.68vw,12px);color:var(--secondary)}
+.daylabels span{flex:1;text-align:center;min-width:0}
+.empty{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--secondary);font-size:14px;line-height:1.6;min-height:0;height:100%}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#78958b;font-size:11px;letter-spacing:.02em;white-space:nowrap}
+@media(min-width:2250px){.gauge{width:min(100%,236px)}.today-gauge .gauge{width:min(100%,260px)}}
+@media(max-width:1500px){.shell{gap:11px}.objectives{padding:14px 13px 10px}.today,.trend{padding:12px 16px}.objective-grid .gauge{width:min(100%,var(--ring-size,195px))}.today-gauge .gauge{width:min(100%,clamp(132px,12.5vw,190px))}.todo-text{font-size:12px}}
+@media(max-width:1150px){.shell{padding-left:calc(var(--reserve) + 13px);padding-right:12px}.headline h1{font-size:26px}.objective-grid .gauge{width:min(100%,var(--ring-size,164px))}.gauge-title{font-size:11px}.gauge-pct{font-size:23px}.gauge-kr{font-size:9px}.today-body{grid-template-columns:110px 1fr}.today-gauge .gauge{width:114px}.today-gauge .gauge-pct{font-size:26px}.lower{grid-template-columns:1.08fr .92fr}}
+@media(max-height:780px){.shell{grid-template-rows:auto minmax(46px,.10fr) minmax(175px,1.1fr) minmax(180px,.88fr) auto;padding-top:10px;padding-bottom:10px}.objectives{gap:7px}.gauge-center{gap:2px}.gauge-kr{display:none}.gauge-pct{font-size:clamp(20px,1.8vw,30px)}.today,.trend{gap:8px}.today-gauge .gauge{width:min(100%,clamp(115px,11vw,164px))}.today-gauge .gauge-pct{font-size:clamp(24px,2.3vw,36px)}.todo{padding:5px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* NORTHSTAR_REMOTE_THEME_V23 */
+:root[data-northstar-theme="ocean"]{--mint:#95d2ff;--mint-low:#569cc7;--ink:#e8f6ff;--secondary:#96b0c4;--warm:#bed3ed;--ring-track:rgba(140,191,226,.19);--stroke:rgba(157,207,242,.13);--theme-bg1:#071321;--theme-bg2:#0b1c30;--theme-bg3:#081826;--scene-shift:76deg}
+:root[data-northstar-theme="violet"]{--mint:#c6aaff;--mint-low:#9479cb;--ink:#f3edff;--secondary:#afa1c7;--warm:#ded1f3;--ring-track:rgba(183,159,229,.20);--stroke:rgba(206,184,244,.13);--theme-bg1:#141022;--theme-bg2:#1d1730;--theme-bg3:#171025;--scene-shift:150deg}
+:root[data-northstar-theme="amber"]{--mint:#efd19b;--mint-low:#c39860;--ink:#fff7e6;--secondary:#b7a995;--warm:#f1d5a0;--ring-track:rgba(234,192,132,.20);--stroke:rgba(239,211,170,.13);--theme-bg1:#1e180f;--theme-bg2:#292014;--theme-bg3:#1c170f;--scene-shift:245deg}
+:root[data-northstar-theme="rose"]{--mint:#f0b1c8;--mint-low:#bd829e;--ink:#fff0f5;--secondary:#bda0b2;--warm:#f0c0c9;--ring-track:rgba(242,183,207,.20);--stroke:rgba(242,187,210,.13);--theme-bg1:#1c111b;--theme-bg2:#291922;--theme-bg3:#1e1220;--scene-shift:210deg}
+:root[data-northstar-theme="slate"]{--mint:#c7d0da;--mint-low:#8497a5;--ink:#f1f4f8;--secondary:#9ca9b5;--warm:#d5d9df;--ring-track:rgba(192,209,221,.20);--stroke:rgba(203,215,225,.13);--theme-bg1:#12171b;--theme-bg2:#1a2227;--theme-bg3:#121b20;--scene-shift:105deg}
+:root[data-northstar-theme]:not([data-northstar-theme="mint"]) body{background:linear-gradient(149deg,var(--theme-bg1),var(--theme-bg2) 52%,var(--theme-bg3))}
+:root[data-northstar-theme]:not([data-northstar-theme="mint"]) .scene{filter:hue-rotate(var(--scene-shift))}
+:root[data-northstar-theme]:not([data-northstar-theme="mint"]) .bar{background:linear-gradient(180deg,var(--mint),var(--mint-low))}
+:root[data-northstar-theme]:not([data-northstar-theme="mint"]) .bar.today-bar{background:linear-gradient(180deg,var(--ink),var(--mint))}
+:root[data-northstar-theme]:not([data-northstar-theme="mint"]) .today-gauge .progress{stroke:var(--warm)}
+:root[data-northstar-theme]:not([data-northstar-theme="mint"]) .card{border-color:var(--stroke)}
+
+/* NORTHSTAR_HOVER_V28 */
+.barcol{cursor:help}
+.barcol:hover .bar,.barcol:focus-visible .bar{filter:brightness(1.18)}
+.barcol:focus-visible{outline:2px solid rgba(148,227,211,.65);outline-offset:3px;border-radius:8px}
+.northstar-trend-pop{display:none;position:fixed;z-index:999999;pointer-events:none;width:min(330px,calc(100vw - 24px));padding:16px 17px;background:rgba(26,34,45,.97);border:1px solid rgba(220,244,236,.24);border-radius:16px;color:#edf7f5;box-shadow:0 18px 50px rgba(0,0,0,.42);font-family:inherit;text-align:left;line-height:1.4;backdrop-filter:blur(16px)}
+.northstar-trend-pop .hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:14px;font-weight:650}
+.northstar-trend-pop .num{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid rgba(220,244,236,.16);padding-bottom:10px}
+.northstar-trend-pop .num strong{font-size:28px;font-weight:750;letter-spacing:-.03em}
+.northstar-trend-pop .muted{font-size:11px;color:#afc5c8}
+.northstar-trend-pop .group{margin-top:12px}
+.northstar-trend-pop .group-label{font-size:11px;font-weight:650;color:#b5d2d0;margin-bottom:5px}
+.northstar-trend-pop .item{display:flex;gap:10px;justify-content:space-between;font-size:12px;padding:4px 0;align-items:baseline}
+.northstar-trend-pop .item-label{flex:1;min-width:0;overflow-wrap:anywhere}
+.northstar-trend-pop .item-label:before{content:'●';font-size:8px;color:#9edbc7;margin-right:8px}
+.northstar-trend-pop .pending .item-label:before{color:#edb983}
+.northstar-trend-pop .item-count{color:#a9c5c5;white-space:nowrap;font-size:11px}
+.northstar-trend-pop .more{font-size:11px;color:#b2c2c8;margin-top:5px}
+.northstar-trend-pop .total{margin-top:11px;padding-top:9px;border-top:1px solid rgba(220,244,236,.14);font-size:11px;color:#b9caca;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><div class="wave"></div><div class="wave two"></div></div>
+<main class="shell">
+  <header class="top">
+    <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5l2.1 7.4L21.5 12l-7.4 2.1L12 21.5l-2.1-7.4L2.5 12l7.4-2.1Z" fill="#a8edda"/></svg></div><div><div class="brandname">NORTHSTAR</div><div class="brand-sub">PERSONAL OKR</div></div></div>
+    <div class="status"><span class="online offline" id="sync"><i></i><span>等待同步</span></span><span class="clock" id="clock">--:--</span></div>
+  </header>
+  <section class="headline"><h1 id="motto">只做最重要的事，其他都往后放。</h1></section>
+  <section class="card objectives">
+    <div class="section-head"><span class="section-title">OBJECTIVES</span><span class="section-meta">总体进度 <b id="overall">0%</b></span></div>
+    <div class="objective-grid" id="objectiveGrid"><div class="empty" style="grid-column:1/-1">连接工作台后显示季度 O</div></div>
+  </section>
+  <section class="lower">
+    <section class="card today">
+      <div class="section-head"><span class="section-title">TODAY</span><span class="section-meta" id="todaySummary">今日 0 / 0</span></div>
+      <div class="today-body">
+        <div class="today-gauge" id="todayGauge"></div>
+        <div class="todo-list" id="todoList"><div class="empty">今日尚未安排步骤</div></div>
+      </div>
+    </section>
+    <section class="card trend">
+      <div class="section-head"><span class="section-title">近 7 天</span><span class="section-meta" id="trendSummary">0 项完成</span></div>
+      <div class="trend-body"><div class="chart" id="chart"></div><div class="daylabels" id="days"></div></div>
+    </section>
+  </section>
+  <footer class="foot"><span id="date">--</span><span id="updated">本机数据未连接</span></footer>
+</main>
+<div id="northstarTrendPop" class="northstar-trend-pop" role="tooltip" aria-hidden="true"></div>
+<script>
+(()=>{'use strict';
+  const northstarTheme=new URLSearchParams(location.search).get('theme')||'mint';
+  if(['mint','ocean','violet','amber','rose','slate'].includes(northstarTheme))document.documentElement.setAttribute('data-northstar-theme',northstarTheme);
+
+  const $=id=>document.getElementById(id);
+  const escapeHTML=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const clamp=(n,a=0,b=100)=>Math.min(b,Math.max(a,Number(n)||0));
+  const pad=n=>String(n).padStart(2,'0');
+  const dateString=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const P=2*Math.PI*86;
+  let previousRevision=null,lastSnapshot=null,lastDay='',isLive=false,fetchPending=false;
+  let currentHeadline='只做最重要的事，其他都往后放。';
+  function setReserve(x){const n=Number(x);if(Number.isFinite(n))document.documentElement.style.setProperty('--reserve',Math.min(34,Math.max(0,n))+'vw')}
+  function setHeadline(s){if(typeof s!=='string')return;currentHeadline=s.trim()||'只做最重要的事，其他都往后放。';$('motto').textContent=currentHeadline;}
+  const query=new URLSearchParams(location.search);if(query.has('left'))setReserve(query.get('left'));if(query.has('headline'))setHeadline(query.get('headline'));
+  let onlineServer=query.get('server')||location.origin;
+  let onlineToken=query.get('token')||'';
+  function setOnlineServer(v){if(typeof v==='string'&&/^https:\/\/[^\s]+$/.test(v.trim()))onlineServer=v.trim().replace(/\/$/,'');}
+  function setOnlineToken(v){if(typeof v==='string')onlineToken=v.trim();}
+  window.wallpaperPropertyListener={applyUserProperties(props){
+    if(props.leftreserve)setReserve(props.leftreserve.value??props.leftreserve);
+    if(props.headline)setHeadline(props.headline.value??props.headline);
+    if(props.serverurl)setOnlineServer(props.serverurl.value??props.serverurl);
+    if(props.readtoken)setOnlineToken(props.readtoken.value??props.readtoken);
+  }};
+  function setConnection(ok){isLive=ok;const el=$('sync');el.classList.toggle('offline',!ok);el.querySelector('span').textContent=ok?'同步中':'等待同步';try{if(window.parent!==window)window.parent.postMessage({type:'northstar-wall-status',online:!!ok,at:Date.now()},'*')}catch(_){}}
+  function tick(){const d=new Date();$('clock').textContent=pad(d.getHours())+':'+pad(d.getMinutes());$('date').textContent=d.toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});let ds=dateString(d);if(ds!==lastDay&&lastSnapshot){lastDay=ds;render(lastSnapshot)}}
+  function progressSvg(percent){return `<svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="86"/><circle class="progress" cx="100" cy="100" r="86" data-target="${clamp(percent)}"/></svg>`}
+  function sizeObjectiveRings(){const grid=$('objectiveGrid');const rows=Number(grid.dataset.rows)||1;const cols=Number(grid.dataset.columns)||5;const maxR=Math.min(240,Math.max(64,grid.clientHeight/rows-12),Math.max(64,grid.clientWidth/cols-8));grid.style.setProperty('--ring-size',maxR+'px')}
+  function animateRings(){requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('circle.progress').forEach(c=>{const n=clamp(c.dataset.target);c.style.strokeDashoffset=String(P*(1-n/100));})}))}
+  function objectiveTitle(x){let s=String(x||'').trim();if(/AI\s*编程出海/i.test(s))return 'AI 编程出海';if(/视频号|带货/.test(s))return '视频号带货';if(/读书|阅读|读完/.test(s))return '阅读';if(/牛津|英语词汇|背单词|英语/.test(s))return '英语词汇';if(/公众号/.test(s))return '公众号';s=s.split(/[，。；;：:、]/)[0].trim();return Array.from(s).slice(0,11).join('')+(Array.from(s).length>11?'…':'')}
+
+  // NORTHSTAR_HOVER_V28: hover details, optional keyboard focus.
+  let trendHoverData=new Map(),trendHoverCurrent='';
+  const trendPop=$('northstarTrendPop');
+  function trendPopHide(){trendHoverCurrent='';trendPop.style.display='none';trendPop.setAttribute('aria-hidden','true')}
+  function trendPopBuild(day,datum){
+    const sum=datum.summary,all=datum.rows,completed=all.filter(x=>x.done),pending=all.filter(x=>!x.done);
+    const d=Number(sum.done)||0,n=Number(sum.total)||0;
+    const weekday=['周日','周一','周二','周三','周四','周五','周六'][new Date(day+'T12:00:00').getDay()];
+    let out='<div class="hd"><span>'+escapeHTML(Number(day.slice(5,7))+'月'+Number(day.slice(8,10))+'日 · '+weekday)+'</span><span class="muted">当天执行</span></div>'+
+      '<div class="num"><strong>'+d+'/'+n+'</strong><span class="muted">'+(n?Math.round(d/n*100):0)+'% 完成</span></div>';
+    function list(arr,done){
+      if(!arr.length)return '';
+      const items=arr.slice(0,8).map(t=>{
+        const unit=String(t.unit||'项'),planned=Math.max(0,Number(t.planned)||0),actual=Math.max(0,Number(t.actual)||0);
+        let count=t.progressMode==='count'?actual+'/'+planned+' '+unit:(planned>1||unit!=='项'?(done?planned:0)+'/'+planned+' '+unit:'');
+        return '<div class="item '+(done?'':'pending')+'"><span class="item-label">'+escapeHTML(t.title||'未命名任务')+(t.carried?' · 已顺延':'')+'</span><span class="item-count">'+escapeHTML(count)+'</span></div>';
+      }).join('');
+      return '<div class="group"><div class="group-label">'+(done?'✓ 已完成':'○ 未完成')+' · '+arr.length+' 项</div>'+items+(arr.length>8?'<div class="more">另有 '+(arr.length-8)+' 项，详见工作台</div>':'')+'</div>';
+    }
+    out+=list(completed,true)+list(pending,false);
+    if(!all.length&&n)out+='<div class="more">当天的任务详情暂不可用</div>';
+    if(!n)out+='<div class="more">当天没有安排任务</div>';
+    if(all.length<n)out+='<div class="more">另有 '+(n-all.length)+' 项历史任务未列出</div>';
+    const units=(sum.quantities||[]).filter(q=>Number(q.planned)>0);
+    if(units.length)out+='<div class="total">数量汇总：'+escapeHTML(units.map(q=>(Number(q.actual)||0)+'/'+(Number(q.planned)||0)+' '+String(q.unit||'项')).join(' · '))+'</div>';
+    return out;
+  }
+  function trendPopShow(day,x,y){
+    const datum=trendHoverData.get(day);if(!datum)return trendPopHide();
+    if(trendHoverCurrent!==day){trendHoverCurrent=day;trendPop.innerHTML=trendPopBuild(day,datum);trendPop.style.display='block';trendPop.setAttribute('aria-hidden','false')}
+    const w=trendPop.offsetWidth,hh=trendPop.offsetHeight;
+    const left=Math.max(10,Math.min(window.innerWidth-w-10,x+16));
+    const top=y-hh-12>8?y-hh-12:y+18;
+    trendPop.style.left=left+'px';trendPop.style.top=Math.max(8,Math.min(window.innerHeight-hh-8,top))+'px';
+  }
+  const trendChart=$('chart');
+  trendChart.addEventListener('pointermove',e=>{
+    const node=e.target.closest('[data-trend-day]');
+    if(!node)return trendPopHide();
+    trendPopShow(node.dataset.trendDay,e.clientX,e.clientY);
+  });
+  trendChart.addEventListener('pointerleave',trendPopHide);
+  trendChart.addEventListener('focusin',e=>{
+    const node=e.target.closest('[data-trend-day]');if(!node)return;
+    const b=node.getBoundingClientRect();trendPopShow(node.dataset.trendDay,b.left+b.width/2,b.top+10);
+  });
+  trendChart.addEventListener('focusout',trendPopHide);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)trendPopHide()});
+
+  function render(snapshot){if(!snapshot)return;lastSnapshot=snapshot;lastDay=dateString(new Date());const objectEntries=Object.entries(snapshot.objectives||{});const krs=snapshot.krs||[];const steps=snapshot.steps||[];const actualDay=lastDay;
+    let objectives=objectEntries.map(([id,title])=>{let own=krs.filter(k=>k.obj===id);let p=own.length?Math.round(own.reduce((a,k)=>a+clamp(k.percent),0)/own.length):0;return {id,title,brief:objectiveTitle(title),p,count:own.length}});
+    const overall=objectives.length?Math.round(objectives.reduce((a,x)=>a+x.p,0)/objectives.length):0;
+    $('overall').textContent=overall+'%';
+    const grid=$('objectiveGrid');let cols=Math.min(5,Math.max(1,objectives.length));let rows=Math.ceil(objectives.length/cols);grid.dataset.rows=rows;grid.dataset.columns=cols;grid.style.setProperty('--columns',cols);grid.style.setProperty('--rows',rows);if(objectives.length){grid.innerHTML=objectives.map(o=>`<div class="objective" title="${escapeHTML(o.title)}"><div class="gauge">${progressSvg(o.p)}<div class="gauge-center"><div class="gauge-id">${escapeHTML(o.id)}</div><div class="gauge-title">${escapeHTML(o.brief)}</div><div class="gauge-pct">${o.p}%</div><div class="gauge-kr">${o.count} KR</div></div></div></div>`).join('')}else{grid.innerHTML='<div class="empty" style="grid-column:1/-1">请先在工作台创建季度目标 O</div>'}
+    const list=steps.filter(s=>s.date===actualDay).sort((a,b)=>Number(a.done)-Number(b.done));const done=list.filter(s=>s.done).length;const todayPct=list.length?Math.round(done/list.length*100):0;
+    $('todaySummary').textContent=`${done} / ${list.length} 已完成`;
+    $('todayGauge').innerHTML=`<div class="gauge">${progressSvg(todayPct)}<div class="gauge-center"><div class="gauge-title">今日完成率</div><div class="gauge-pct">${todayPct}%</div><div class="gauge-kr">${done} / ${list.length}</div></div></div>`;
+    $('todoList').innerHTML=list.length?list.slice(0,6).map(s=>`<div class="todo ${s.done?'done':''}"><span class="tick">${s.done?'✓':''}</span><span class="todo-text" title="${escapeHTML(s.title)}">${escapeHTML(s.title)}</span></div>`).join('')+(list.length>6?`<div class="section-meta">另有 ${list.length-6} 项</div>`:''):'<div class="empty">今天还没有安排步骤</div>';
+    const dates=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);dates.push(dateString(d))}
+    const serverHistory=new Map((snapshot.dailyHistory||[]).map(item=>[item.date,item]));
+    const history=dates.map(key=>{
+      const ss=steps.filter(s=>s.date===key),provided=serverHistory.get(key);
+      return {key,total:provided?Number(provided.total)||0:ss.length,done:provided?Number(provided.done)||0:ss.filter(s=>s.done).length,quantities:provided?.quantities||[]};
+    });
+    let maxCount=Math.max(1,...history.map(o=>o.done)),sum=history.reduce((a,x)=>a+x.done,0);
+    $('trendSummary').textContent='近 7 天 · 完成 '+sum+' 项';
+    trendPopHide();
+    trendHoverData=new Map(history.map(o=>[o.key,{summary:o,rows:steps.filter(s=>s.date===o.key)}]));
+    $('chart').innerHTML=history.map((o,i)=>{
+      const day=escapeHTML(o.key),height=Math.max(4,Math.round(o.done/maxCount*60));
+      return '<div class="barcol" tabindex="0" role="img" data-trend-day="'+day+'" aria-label="'+day+'：已完成 '+o.done+'/'+o.total+' 项"><div class="bar '+(i===6?'today-bar':'')+'" data-height="'+height+'%"><span class="bar-number">'+o.done+'/'+o.total+'</span></div></div>';
+    }).join('');
+    $('days').innerHTML=history.map(o=>`<span>${Number(o.key.slice(-2))}日</span>`).join('');
+    sizeObjectiveRings();animateRings();requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('.bar').forEach(e=>{e.style.height=e.dataset.height})}));
+  }
+  // V22: A suspended desktop wallpaper must catch up immediately when it resumes.
+  // Abort stuck requests so a single network hang cannot freeze updates indefinitely.
+  let requestController=null,requestId=0,lastConnectedAt=0;
+  async function poll(force=false){
+    if(fetchPending&&!force)return;
+    if(force&&requestController){requestController.abort();fetchPending=false}
+    const id=++requestId;
+    const controller=new AbortController();requestController=controller;fetchPending=true;
+    const timeout=setTimeout(()=>controller.abort(),12000);
+    try{
+      const url=onlineServer+'/api/dashboard?token='+encodeURIComponent(onlineToken)+'&ts='+Date.now();
+      const r=await fetch(url,{cache:'no-store',signal:controller.signal});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const json=await r.json();
+      if(id!==requestId)return;
+      if(previousRevision!==json.revision||!lastSnapshot){
+        render(json.snapshot);
+        previousRevision=json.revision;
+      }
+      lastConnectedAt=Date.now();
+      setConnection(true);
+      const synced=new Date(lastConnectedAt).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+      $('updated').textContent='已同步 · '+synced;
+    }catch(e){
+      if(id!==requestId)return;
+      setConnection(false);
+      $('updated').textContent=lastConnectedAt
+        ?'连接中断 · 上次同步 '+new Date(lastConnectedAt).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})
+        :'连接中断 · 请检查壁纸的服务器地址';
+    }finally{
+      clearTimeout(timeout);
+      if(id===requestId){fetchPending=false;requestController=null}
+    }
+  }
+  function resumeWallpaper(){
+    tick();
+    poll(true);
+  }
+  tick();poll();
+  window.addEventListener('resize',sizeObjectiveRings);
+  window.addEventListener('focus',resumeWallpaper);
+  window.addEventListener('pageshow',resumeWallpaper);
+  window.addEventListener('online',resumeWallpaper);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resumeWallpaper()});
+  setInterval(tick,1000);
+  setInterval(()=>{if(!document.hidden || Date.now()-lastConnectedAt>15000)poll()},2500);
+})();
+
+/* NORTHSTAR_WALL_TREND_V19_CLIENT_INSTALLED */
+
+/* NORTHSTAR_WALL_AUTO_RESUME_V22_CLIENT */
+
+/* NORTHSTAR_WALL_REMOTE_BRIDGE_V23_INSTALLED */
+
+/* NORTHSTAR_HOVER_V28_INSTALLED */
+</script>
+</body>
+</html>
